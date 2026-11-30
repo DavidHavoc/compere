@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMPERO — Scale Comparison</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <noscript>
+            <p style="padding:1rem;margin-bottom:1rem;background:rgba(251,146,60,0.1);border:1px solid rgba(251,146,60,0.3);border-radius:10px;color:#fb923c;text-align:center;">
+                COMPERO needs JavaScript to render the 3D scale comparison. Please enable JavaScript in your browser to use this app.
+            </p>
+        </noscript>
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🔭</span>
+                <h1>COMPERO</h1>
+            </div>
+            <p class="tagline">Compare anything, from a proton to the observable universe.</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Input Panel -->
+            <section class="input-panel">
+                <div class="section-title">Your Object</div>
+                <div class="dimension-inputs">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="length">Length</label>
+                            <input type="number" id="length" min="0" step="any" value="1.7">
+                        </div>
+                        <div class="input-group">
+                            <label for="width">Width</label>
+                            <input type="number" id="width" min="0" step="any" value="0.5">
+                        </div>
+                        <div class="input-group">
+                            <label for="height">Height</label>
+                            <input type="number" id="height" min="0" step="any" value="0.3">
+                        </div>
+                    </div>
+                    <div class="unit-selector">
+                        <label for="unit-select">Unit</label>
+                        <select id="unit-select">
+                            <option value="mm">Millimeters (mm)</option>
+                            <option value="cm">Centimeters (cm)</option>
+                            <option value="m" selected>Meters (m)</option>
+                            <option value="km">Kilometers (km)</option>
+                            <option value="in">Inches (in)</option>
+                            <option value="ft">Feet (ft)</option>
+                            <option value="mi">Miles (mi)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="compare-btn" class="compare-btn">Compare</button>
+
+                <div class="converted-size">
+                    <span class="label">Max dimension</span>
+                    <span class="value" id="max-dimension">—</span>
+                </div>
+            </section>
+
+            <!-- Visualization Panel -->
+            <section class="visualization-panel">
+                <div class="object-labels">
+                    <div class="label-card">
+                        <span class="label-color user-color"></span>
+                        <div class="label-info">
+                            <span class="label-title">Your Object</span>
+                            <span class="label-size" id="user-size">—</span>
+                        </div>
+                    </div>
+
+                    <div class="ratio-badge">
+                        <span id="ratio-value">—</span>
+                    </div>
+
+                    <div class="label-card">
+                        <span class="label-color ref-color"></span>
+                        <div class="label-info">
+                            <span class="label-title" id="reference-name">—</span>
+                            <span class="label-size" id="reference-size">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="canvas-container" id="canvas-container">
+                    <canvas id="main-canvas" aria-label="3D visualization comparing the scale of your object against the closest reference object"></canvas>
+                    <div class="loading-overlay" id="loading-overlay">
+                        <div class="loader"></div>
+                        <span>Loading 3D scene…</span>
+                    </div>
+                </div>
+
+                <div class="reference-nav">
+                    <button id="prev-ref" class="nav-btn" aria-label="Previous reference">‹</button>
+                    <div class="current-range">
+                        <span id="smaller-ref">—</span>
+                        <span class="range-arrow">›</span>
+                        <span class="your-object">You</span>
+                        <span class="range-arrow">›</span>
+                        <span id="larger-ref">—</span>
+                    </div>
+                    <button id="next-ref" class="nav-btn" aria-label="Next reference">›</button>
+                </div>
+
+                <div class="scale-message hidden" id="scale-message" role="status" aria-live="polite"></div>
+            </section>
+
+            <!-- Reference Panel -->
+            <aside class="reference-panel">
+                <div class="section-title">Reference Objects</div>
+                <div class="reference-list" id="reference-list"></div>
+            </aside>
+        </main>
+
+        <footer class="footer">
+            <p>COMPERO · Built with Three.js · Explore the scale of everything.</p>
+        </footer>
+    </div>
+
+    <script src="three.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
